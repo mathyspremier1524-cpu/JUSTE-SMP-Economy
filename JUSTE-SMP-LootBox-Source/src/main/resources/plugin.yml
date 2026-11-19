@@ -1,0 +1,14 @@
+name: JUSTE-SMP-LootBox
+version: 1.0.0
+main: fr.justesmp.lootbox.LootBoxPlugin
+api-version: '26.3'
+depend: [Vault]
+commands:
+  lootbox:
+    description: Gestion des lootbox JUSTE-SMP
+    usage: /lootbox <give|shop|reload>
+    aliases: [lb]
+permissions:
+  justesmp.lootbox.admin:
+    description: Administre les lootbox
+    default: op

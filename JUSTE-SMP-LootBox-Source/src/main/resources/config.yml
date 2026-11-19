@@ -1,0 +1,49 @@
+# Les chances de chaque caisse sont en pourcentage et doivent totaliser 100.
+prices:
+  citoyen: 500
+  guerrier: 2000
+  heros: 7500
+  dieux: 20000
+  olympe: 50000
+
+rewards:
+  citoyen:
+    - {id: IRON_HOE, amount: 1, chance: 45}
+    - {id: COOKED_MUTTON, amount: 16, chance: 30}
+    - {id: EMERALD, amount: 10, chance: 15}
+    - {id: DIAMOND, amount: 5, chance: 8}
+    - {id: KEY_GUERRIER, amount: 1, chance: 2}
+  guerrier:
+    - {id: SILENCE_HELMET, amount: 1, chance: 10}
+    - {id: WARD_CHESTPLATE, amount: 1, chance: 10}
+    - {id: WARD_LEGGINGS, amount: 1, chance: 10}
+    - {id: WARD_BOOTS, amount: 1, chance: 10}
+    - {id: GOLD_INGOT, amount: 16, chance: 29}
+    - {id: DIAMOND, amount: 8, chance: 18}
+    - {id: DIAMOND_BLOCK, amount: 3, chance: 10}
+    - {id: KEY_HEROS, amount: 1, chance: 2}
+    - {id: GUERRIER_SWORD, amount: 1, chance: 1}
+  heros:
+    - {id: EXPERIENCE_BOTTLE, amount: 32, chance: 35}
+    - {id: GOLD_BLOCK, amount: 6, chance: 25}
+    - {id: DIAMOND, amount: 16, chance: 20}
+    - {id: ZOMBIE_GENERATOR, amount: 1, chance: 12}
+    - {id: HERMES_BOOTS, amount: 1, chance: 7}
+    - {id: KEY_DIEUX, amount: 1, chance: 1}
+  dieux:
+    - {id: GOLDEN_HELMET, amount: 1, chance: 20}
+    - {id: GOLDEN_CHESTPLATE, amount: 1, chance: 18}
+    - {id: GOLDEN_LEGGINGS, amount: 1, chance: 16}
+    - {id: GOLDEN_BOOTS, amount: 1, chance: 14}
+    - {id: CREEPER_GENERATOR, amount: 1, chance: 12}
+    - {id: EMERALD, amount: 32, chance: 10}
+    - {id: ZEUS_LIGHTNING, amount: 1, chance: 8}
+    - {id: KEY_OLYMPE, amount: 1, chance: 2}
+  olympe:
+    - {id: DIAMOND, amount: 32, chance: 35}
+    - {id: GOLDEN_APPLE, amount: 16, chance: 25}
+    - {id: ENCHANTED_GOLDEN_APPLE, amount: 5, chance: 15}
+    - {id: MEDUSA_HEAD, amount: 1, chance: 10}
+    - {id: BEACON, amount: 1, chance: 7}
+    - {id: NETHERITE_INGOT, amount: 1, chance: 5}
+    - {id: IRON_GOLEM_GENERATOR, amount: 1, chance: 3}
