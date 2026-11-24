@@ -1,8 +1,9 @@
 name: JUSTE-SMP-LootBox
-version: 1.0.0
+version: 1.0.1
 main: fr.justesmp.lootbox.LootBoxPlugin
 api-version: '26.3'
 depend: [Vault]
+softdepend: [Essentials]
 commands:
   lootbox:
     description: Gestion des lootbox JUSTE-SMP
