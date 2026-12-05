@@ -19,5 +19,5 @@ Compilation :
 
 Important :
 Ce ZIP contient le projet source, pas le JAR compilé. Le JAR doit être généré
-avec Maven et la dépendance Paper 26.3-R0.1-SNAPSHOT. Ne supprime pas d'ancien
+avec Maven et la dépendance Paper 26.3.build.263-stable. Ne supprime pas d'ancien
 fichier de plugin avant d'avoir testé cette version.
