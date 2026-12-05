@@ -1,6 +1,21 @@
-name: JUSTE-SMP-LobbyProtection
-version: 1.0.0
-main: fr.justesmp.lobbyprotection.LobbyProtection
-api-version: '1.21'
-description: Bloque les dégâts et la faim uniquement dans le monde Lobby.
-author: JUSTE-SMP
+name: JUSTE-SMP-WorldSwitch
+version: 2.0.1
+main: fr.justesmp.worldswitch.WorldSwitchPlugin
+api-version: '26.3'
+author: GREEK SMP
+description: Commandes de téléportation entre le lobby et la survie.
+commands:
+  lobby:
+    description: Retourne au point du lobby.
+    usage: /lobby
+  setlobby:
+    description: Enregistre le point du lobby à ta position.
+    usage: /setlobby
+    permission: worldswitch.setlobby
+  survie:
+    description: Téléporte à un endroit aléatoire et sûr dans le monde survie.
+    usage: /survie
+permissions:
+  worldswitch.setlobby:
+    description: Autorise à définir le point du lobby.
+    default: op

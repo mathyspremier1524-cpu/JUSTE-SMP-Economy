@@ -1,0 +1,9 @@
+# Nom exact du monde de survie
+survival-world: survie
+
+# Téléportation aléatoire autour du point de spawn du monde survie
+random-teleport:
+  radius: 5000
+  attempts: 80
+
+# Le point du lobby sera enregistré automatiquement par /setlobby
