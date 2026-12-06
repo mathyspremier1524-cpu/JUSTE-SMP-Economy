@@ -6,13 +6,16 @@ import org.bukkit.HeightMap;
 import org.bukkit.Location;
 import org.bukkit.Material;
 import org.bukkit.World;
+import org.bukkit.WorldCreator;
 import org.bukkit.block.Block;
 import org.bukkit.command.Command;
 import org.bukkit.command.CommandSender;
 import org.bukkit.entity.Player;
 import org.bukkit.plugin.java.JavaPlugin;
 
+import java.io.File;
 import java.util.EnumSet;
+import java.util.stream.Collectors;
 import java.util.Set;
 import java.util.UUID;
 import java.util.concurrent.ConcurrentHashMap;
@@ -35,7 +38,37 @@ public final class WorldSwitchPlugin extends JavaPlugin {
     @Override
     public void onEnable() {
         saveDefaultConfig();
+        // On attend le premier tick pour que le monde principal soit entièrement chargé.
+        getServer().getScheduler().runTask(this, this::loadSurvivalWorld);
         getLogger().info("JUSTE-SMP-WorldSwitch activé !");
+    }
+
+    /** Paper ne charge que le monde principal : on charge ici le monde de survie s'il existe sur le disque. */
+    private void loadSurvivalWorld() {
+        if (getConfig().getBoolean("auto-load-survival-world", true)) {
+            String name = getConfig().getString("survival-world", "Survie").trim();
+            if (resolveWorld(name) == null) {
+                File folder = new File(getServer().getWorldContainer(), name);
+                if (!folder.isDirectory()) {
+                    getLogger().warning("Dossier du monde '" + name + "' introuvable dans "
+                            + getServer().getWorldContainer().getAbsolutePath()
+                            + " : le monde de survie n'a pas été chargé.");
+                } else {
+                    try {
+                        World loaded = new WorldCreator(name).createWorld();
+                        if (loaded != null) {
+                            getLogger().info("Monde de survie '" + loaded.getName() + "' chargé.");
+                        } else {
+                            getLogger().warning("Le monde '" + name + "' n'a pas pu être chargé.");
+                        }
+                    } catch (Exception e) {
+                        getLogger().warning("Erreur au chargement du monde '" + name + "' : " + e);
+                    }
+                }
+            }
+        }
+        getLogger().info("Mondes chargés : " + getServer().getWorlds().stream()
+                .map(World::getName).collect(Collectors.joining(", ")));
     }
 
     @Override
@@ -83,10 +116,9 @@ public final class WorldSwitchPlugin extends JavaPlugin {
                     "Le lobby n'est pas encore défini. Utilise /setlobby au point d'arrivée.", NamedTextColor.RED));
             return;
         }
-        World world = getServer().getWorld(worldName);
+        World world = resolveWorld(worldName);
         if (world == null) {
-            player.sendMessage(Component.text(
-                    "Le monde du lobby '" + worldName + "' n'est pas chargé.", NamedTextColor.RED));
+            reportMissingWorld(player, worldName, "du lobby");
             return;
         }
         Location target = new Location(world,
@@ -105,11 +137,9 @@ public final class WorldSwitchPlugin extends JavaPlugin {
 
     private void goToSurvival(Player player) {
         String worldName = getConfig().getString("survival-world", "survie");
-        World world = getServer().getWorld(worldName);
+        World world = resolveWorld(worldName);
         if (world == null) {
-            player.sendMessage(Component.text(
-                    "Le monde '" + worldName + "' n'est pas chargé. Vérifie son nom dans config.yml.",
-                    NamedTextColor.RED));
+            reportMissingWorld(player, worldName, "survie");
             return;
         }
 
@@ -143,6 +173,35 @@ public final class WorldSwitchPlugin extends JavaPlugin {
                 }
             });
         });
+    }
+
+    // ------------------------------------------------------------------ mondes
+
+    /** Cherche un monde chargé par son nom, sans tenir compte des majuscules ni des espaces autour. */
+    private World resolveWorld(String name) {
+        if (name == null) return null;
+        String wanted = name.trim();
+        World exact = getServer().getWorld(wanted);
+        if (exact != null) return exact;
+        for (World candidate : getServer().getWorlds()) {
+            if (candidate.getName().equalsIgnoreCase(wanted)) return candidate;
+        }
+        return null;
+    }
+
+    /** Signale un monde introuvable et liste les mondes réellement chargés (aux admins et dans la console). */
+    private void reportMissingWorld(Player player, String configured, String role) {
+        String loaded = getServer().getWorlds().stream()
+                .map(World::getName)
+                .collect(Collectors.joining(", "));
+        getLogger().warning("Monde " + role + " '" + configured + "' introuvable. Mondes chargés : " + loaded);
+        player.sendMessage(Component.text(
+                "Le monde " + role + " '" + configured + "' n'est pas chargé.", NamedTextColor.RED));
+        if (player.hasPermission("worldswitch.setlobby")) {
+            player.sendMessage(Component.text("Mondes chargés : " + loaded, NamedTextColor.YELLOW));
+            player.sendMessage(Component.text(
+                    "Corrige 'survival-world' dans plugins/JUSTE-SMP-WorldSwitch/config.yml.", NamedTextColor.YELLOW));
+        }
     }
 
     /**

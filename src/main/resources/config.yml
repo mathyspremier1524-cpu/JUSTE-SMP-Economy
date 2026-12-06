@@ -1,5 +1,9 @@
-# Nom exact du monde de survie
-survival-world: survie
+# Nom exact du monde de survie (identique au nom du dossier, majuscules comprises)
+survival-world: Survie
+
+# Charge automatiquement ce monde au démarrage s'il existe sur le disque
+# (Paper ne charge de lui-même que le monde principal, 'level-name' de server.properties)
+auto-load-survival-world: true
 
 # Téléportation aléatoire autour du point de spawn du monde survie
 random-teleport:

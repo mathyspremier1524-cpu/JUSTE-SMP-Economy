@@ -1,4 +1,4 @@
-JUSTE-SMP-WorldSwitch 2.0.1
+JUSTE-SMP-WorldSwitch 2.0.3
 
 Fonctions :
 - /setlobby : enregistre le point exact où se trouve l'administrateur.
@@ -7,7 +7,7 @@ Fonctions :
   dans un rayon de 5 000 blocs autour du spawn du monde.
 
 Installation :
-1. Le fichier final du plugin sera target/JUSTE-SMP-WorldSwitch-2.0.1.jar
+1. Le fichier final du plugin sera target/JUSTE-SMP-WorldSwitch-2.0.3.jar
 2. Dépose ce JAR dans le dossier plugins du serveur.
 3. Redémarre complètement le serveur.
 4. Dans le lobby, place-toi au point voulu et tape /setlobby.
