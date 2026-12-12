@@ -1,13 +1,67 @@
-# Nom exact du monde de survie (identique au nom du dossier, majuscules comprises)
-survival-world: Survie
+# Les chances de chaque caisse sont en pourcentage et doivent totaliser 100.
+prices:
+  citoyen: 500
+  guerrier: 2000
+  heros: 7500
+  dieux: 20000
+  olympe: 50000
 
-# Charge automatiquement ce monde au démarrage s'il existe sur le disque
-# (Paper ne charge de lui-même que le monde principal, 'level-name' de server.properties)
-auto-load-survival-world: true
+crates:
+  # false : la caisse posée reste en place et sert à l'infini (avec une clé à chaque fois).
+  # true  : la caisse disparaît après une ouverture.
+  consume-on-open: false
 
-# Téléportation aléatoire autour du point de spawn du monde survie
-random-teleport:
-  radius: 5000
-  attempts: 80
+zeus:
+  chance: 0.5          # 0.5 = une chance sur deux à chaque coup
+  bonus-damage: 10.0   # dégâts en plus (10 = 5 cœurs, réduits par l'armure)
 
-# Le point du lobby sera enregistré automatiquement par /setlobby
+hermes:
+  speed-level: 30      # niveau de Vitesse (30 = très rapide, baisse-le si ça rubber-band)
+  jump-level: 3        # niveau de Saut
+
+generators:
+  interval-seconds: 10 # un mob toutes les X secondes
+  max-entities: 12     # maximum de mobs de ce type autour du générateur
+  player-range: 48     # le générateur ne travaille que si un joueur est à moins de X blocs
+
+rewards:
+  citoyen:
+    - {id: IRON_HOE, amount: 1, chance: 45}
+    - {id: COOKED_MUTTON, amount: 16, chance: 30}
+    - {id: EMERALD, amount: 10, chance: 15}
+    - {id: DIAMOND, amount: 5, chance: 8}
+    - {id: KEY_GUERRIER, amount: 1, chance: 2}
+  guerrier:
+    - {id: SILENCE_HELMET, amount: 1, chance: 10}
+    - {id: WARD_CHESTPLATE, amount: 1, chance: 10}
+    - {id: WARD_LEGGINGS, amount: 1, chance: 10}
+    - {id: WARD_BOOTS, amount: 1, chance: 10}
+    - {id: GOLD_INGOT, amount: 16, chance: 29}
+    - {id: DIAMOND, amount: 8, chance: 18}
+    - {id: DIAMOND_BLOCK, amount: 3, chance: 10}
+    - {id: KEY_HEROS, amount: 1, chance: 2}
+    - {id: GUERRIER_SWORD, amount: 1, chance: 1}
+  heros:
+    - {id: EXPERIENCE_BOTTLE, amount: 32, chance: 35}
+    - {id: GOLD_BLOCK, amount: 6, chance: 25}
+    - {id: DIAMOND, amount: 16, chance: 20}
+    - {id: ZOMBIE_GENERATOR, amount: 1, chance: 12}
+    - {id: HERMES_BOOTS, amount: 1, chance: 7}
+    - {id: KEY_DIEUX, amount: 1, chance: 1}
+  dieux:
+    - {id: GOLDEN_HELMET, amount: 1, chance: 20}
+    - {id: GOLDEN_CHESTPLATE, amount: 1, chance: 18}
+    - {id: GOLDEN_LEGGINGS, amount: 1, chance: 16}
+    - {id: GOLDEN_BOOTS, amount: 1, chance: 14}
+    - {id: CREEPER_GENERATOR, amount: 1, chance: 12}
+    - {id: EMERALD, amount: 32, chance: 10}
+    - {id: ZEUS_LIGHTNING, amount: 1, chance: 8}
+    - {id: KEY_OLYMPE, amount: 1, chance: 2}
+  olympe:
+    - {id: DIAMOND, amount: 32, chance: 35}
+    - {id: GOLDEN_APPLE, amount: 16, chance: 25}
+    - {id: ENCHANTED_GOLDEN_APPLE, amount: 5, chance: 15}
+    - {id: MEDUSA_HEAD, amount: 1, chance: 10}
+    - {id: BEACON, amount: 1, chance: 7}
+    - {id: NETHERITE_INGOT, amount: 1, chance: 5}
+    - {id: IRON_GOLEM_GENERATOR, amount: 1, chance: 3}
